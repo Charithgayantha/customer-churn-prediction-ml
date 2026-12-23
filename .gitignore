@@ -79,6 +79,31 @@ target/
 # Jupyter Notebook
 .ipynb_checkpoints
 
+# Local datasets and generated artifacts
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+*.joblib
+*.pkl
+*.pickle
+*.onnx
+
+# Secrets and local configuration
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
 # IPython
 profile_default/
 ipython_config.py
