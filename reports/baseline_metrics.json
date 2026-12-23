@@ -1,0 +1,58 @@
+{
+    "project": "ChurnSense AI",
+    "selected_model": "Balanced Logistic Regression",
+    "selection_metric": "cross_validation_f1",
+    "cv_folds": 5,
+    "random_state": 42,
+    "results": [
+        {
+            "model": "Balanced Logistic Regression",
+            "accuracy": 0.7484929101766585,
+            "accuracy_std": 0.015142660930829329,
+            "precision": 0.5169119624638944,
+            "precision_std": 0.018691947107694024,
+            "recall": 0.8013377926421403,
+            "recall_std": 0.037932968237479145,
+            "f1": 0.6282495532217147,
+            "f1_std": 0.023137004537882363,
+            "roc_auc": 0.845993938597194,
+            "roc_auc_std": 0.012393895200642933,
+            "average_precision": 0.6600746832510516,
+            "average_precision_std": 0.019564980289519432,
+            "fit_time": 0.12501826286315917
+        },
+        {
+            "model": "Logistic Regression",
+            "accuracy": 0.8019183578906889,
+            "accuracy_std": 0.011767047320917268,
+            "precision": 0.6520936350656179,
+            "precision_std": 0.02561189459760602,
+            "recall": 0.5438127090301004,
+            "recall_std": 0.040884834220564895,
+            "f1": 0.5924124081667455,
+            "f1_std": 0.029782414028798505,
+            "roc_auc": 0.846149025453707,
+            "roc_auc_std": 0.012561806211901928,
+            "average_precision": 0.6614931439626843,
+            "average_precision_std": 0.01937405507766149,
+            "fit_time": 0.08564820289611816
+        },
+        {
+            "model": "Dummy Classifier",
+            "accuracy": 0.7346467539058252,
+            "accuracy_std": 9.424729039042568e-05,
+            "precision": 0.0,
+            "precision_std": 0.0,
+            "recall": 0.0,
+            "recall_std": 0.0,
+            "f1": 0.0,
+            "f1_std": 0.0,
+            "roc_auc": 0.5,
+            "roc_auc_std": 0.0,
+            "average_precision": 0.2653532460941748,
+            "average_precision_std": 9.424729039040346e-05,
+            "fit_time": 0.056783008575439456
+        }
+    ],
+    "test_set_evaluated": false
+}

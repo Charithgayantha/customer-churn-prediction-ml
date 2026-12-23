@@ -14,10 +14,10 @@ Predictions should inform—not replace—customer-service judgment and should b
 
 ## Technology stack
 
-- Python, pandas, NumPy
+- Python, pandas, NumPy, scikit-learn
 - Jupyter Notebook for exploration
 - Matplotlib and Seaborn for visualization
-- Planned: scikit-learn, XGBoost, SHAP, FastAPI, and Streamlit
+- Planned: XGBoost, SHAP, FastAPI, and Streamlit
 
 Installed package versions are listed in `requirements.txt`.
 
@@ -80,3 +80,59 @@ These are descriptive results only and do not establish causal relationships or 
 2. Evaluate recall, precision, ROC-AUC, calibration, and subgroup performance.
 3. Add explainability, a prediction API, and an interactive dashboard.
 4. Add tests, reproducible deployment, and containerization.
+## Baseline Model Performance
+
+Three baseline classifiers were evaluated using five-fold stratified cross-validation on the IBM Telco Customer Churn dataset.
+
+### Dataset Summary
+
+| Property | Value |
+|---|---:|
+| Total customer records | 7,043 |
+| Training samples | 5,634 |
+| Reserved test samples | 1,409 |
+| Original input features | 19 |
+| Processed features | 46 |
+| Churn rate | 26.54% |
+| Missing values after cleaning | 0 |
+
+### Model Comparison
+
+| Model | Accuracy | Precision | Recall | F1-score | ROC-AUC |
+|---|---:|---:|---:|---:|---:|
+| Dummy Classifier | 0.7346 | 0.0000 | 0.0000 | 0.0000 | 0.5000 |
+| Logistic Regression | 0.8019 | 0.6521 | 0.5438 | 0.5924 | 0.8461 |
+| Balanced Logistic Regression | 0.7485 | 0.5169 | 0.8013 | 0.6282 | 0.8460 |
+
+### Selected Baseline Model
+
+Balanced Logistic Regression was selected based on its highest mean cross-validation F1-score of 0.6282 and recall of 0.8013.
+
+Compared with standard Logistic Regression, the balanced model improved recall by 25.75 percentage points and F1-score by 3.58 percentage points, at the expense of precision and accuracy.
+
+### Machine Learning Methodology
+
+- Domain-based missing value treatment for zero-tenure customers.
+- Stratified 80/20 train/test split.
+- Numerical feature scaling using StandardScaler.
+- Categorical feature encoding using OneHotEncoder.
+- Leakage-aware preprocessing using scikit-learn Pipeline and ColumnTransformer.
+- Five-fold stratified cross-validation.
+- Class imbalance handling using balanced class weights.
+- Model serialization using Joblib.
+- Reproducible experiments using random state 42.
+
+The independent test set remains reserved for final model evaluation after advanced model selection and hyperparameter tuning.
+
+### Reproduce Baseline Experiments
+
+```bash
+python src/preprocessing.py
+python -m src.train
+```
+
+### Generated Artifacts
+
+- `models/baseline_model.joblib`
+- `reports/baseline_metrics.json`
+- `reports/baseline_comparison.csv`
