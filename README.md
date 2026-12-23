@@ -58,14 +58,25 @@ python -m pip install -r requirements.txt
 
 Open `notebooks/01_eda.ipynb` in Jupyter or VS Code and run its cells from top to bottom. The notebook resolves the dataset relative to the repository; it reports a helpful error if the CSV has not been downloaded. `notebooks/02_model_experiments.ipynb` is reserved for a future milestone.
 
+## Verified initial EDA
+
+The initial EDA was run against the local IBM Telco CSV (which remains excluded from Git):
+
+- **Shape:** 7,043 customers and 21 columns.
+- **Missing and duplicate records:** No parsed missing cells and no exact duplicate rows. A raw-field check found 11 blank `TotalCharges` values; there were no nonblank values that failed numeric parsing. Because `TotalCharges` is loaded as text in the source dataframe, those blanks are not counted as parsed missing values.
+- **Feature types:** 3 numeric columns (`SeniorCitizen`, `tenure`, `MonthlyCharges`) and 18 non-numeric/categorical columns, including `TotalCharges` as stored in the CSV.
+- **Churn:** 5,174 customers (73.46%) did not churn and 1,869 (26.54%) did. The majority-to-minority ratio is 2.77:1, so the target classes are imbalanced.
+- **Initial data-quality note:** `customerID` is unique for all 7,043 rows. The blank `TotalCharges` values warrant explicit handling during a future preprocessing step; no cleaning or modeling was performed in this EDA.
+
+These are descriptive results only and do not establish causal relationships or predictive performance.
+
 ## Development status
 
-**Current:** Initial project structure and EDA notebook setup. The dataset is not included. No model, API, dashboard, or container configuration has been implemented.
+**Current:** Initial project structure and EDA are complete. The raw dataset is local-only and is not included in the repository. No model, API, dashboard, or container configuration has been implemented.
 
 ## Planned features
 
-1. Complete dataset exploration and document findings.
-2. Add leakage-aware preprocessing and compare baseline classification models.
-3. Evaluate recall, precision, ROC-AUC, calibration, and subgroup performance.
-4. Add explainability, a prediction API, and an interactive dashboard.
-5. Add tests, reproducible deployment, and containerization.
+1. Add leakage-aware preprocessing and compare baseline classification models.
+2. Evaluate recall, precision, ROC-AUC, calibration, and subgroup performance.
+3. Add explainability, a prediction API, and an interactive dashboard.
+4. Add tests, reproducible deployment, and containerization.
