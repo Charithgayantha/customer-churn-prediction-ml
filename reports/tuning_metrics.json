@@ -1,0 +1,106 @@
+{
+    "project": "ChurnSense AI",
+    "selected_model": "LightGBM",
+    "selection_metric": "cross_validation_f1",
+    "search_method": "RandomizedSearchCV",
+    "cv_folds": 5,
+    "max_iterations_per_model": 15,
+    "random_state": 42,
+    "test_set_evaluated": false,
+    "results": [
+        {
+            "model": "LightGBM",
+            "best_params": {
+                "classifier__reg_lambda": 5,
+                "classifier__num_leaves": 31,
+                "classifier__n_estimators": 100,
+                "classifier__min_child_samples": 10,
+                "classifier__max_depth": 5,
+                "classifier__learning_rate": 0.1,
+                "classifier__class_weight": "balanced"
+            },
+            "accuracy": 0.7628705076902953,
+            "accuracy_std": 0.011366312197501479,
+            "precision": 0.5362159983183261,
+            "precision_std": 0.01478424720162243,
+            "recall": 0.7879598662207358,
+            "recall_std": 0.025785063902871438,
+            "f1": 0.6380908898618081,
+            "f1_std": 0.0178514124155453,
+            "roc_auc": 0.8470599453427358,
+            "roc_auc_std": 0.011665006343033392,
+            "average_precision": 0.6628880054964315,
+            "average_precision_std": 0.025217231588532174,
+            "fit_time": 0.15495624542236328
+        },
+        {
+            "model": "XGBoost",
+            "best_params": {
+                "classifier__subsample": 1.0,
+                "classifier__scale_pos_weight": 2.77,
+                "classifier__reg_lambda": 10,
+                "classifier__n_estimators": 200,
+                "classifier__max_depth": 5,
+                "classifier__learning_rate": 0.03,
+                "classifier__colsample_bytree": 0.8
+            },
+            "accuracy": 0.7605627099090466,
+            "accuracy_std": 0.008814665882703193,
+            "precision": 0.532852027990731,
+            "precision_std": 0.011437298708152202,
+            "recall": 0.7933110367892977,
+            "recall_std": 0.02232551072679415,
+            "f1": 0.637419135066996,
+            "f1_std": 0.013684148402828797,
+            "roc_auc": 0.8484024268117594,
+            "roc_auc_std": 0.010956539852823383,
+            "average_precision": 0.6677234529472468,
+            "average_precision_std": 0.0206344259707426,
+            "fit_time": 0.5081796169281005
+        },
+        {
+            "model": "Random Forest",
+            "best_params": {
+                "classifier__n_estimators": 300,
+                "classifier__min_samples_split": 5,
+                "classifier__min_samples_leaf": 4,
+                "classifier__max_features": "log2",
+                "classifier__max_depth": 15,
+                "classifier__class_weight": "balanced"
+            },
+            "accuracy": 0.7658881546285979,
+            "accuracy_std": 0.011362292099164251,
+            "precision": 0.5420234174703833,
+            "precision_std": 0.015948402736289308,
+            "recall": 0.7638795986622074,
+            "recall_std": 0.02738393242870734,
+            "f1": 0.6338827039367791,
+            "f1_std": 0.01667924278612907,
+            "roc_auc": 0.8441880466915725,
+            "roc_auc_std": 0.009129447296571136,
+            "average_precision": 0.6490102542050661,
+            "average_precision_std": 0.023204441730595927,
+            "fit_time": 2.1528759479522703
+        },
+        {
+            "model": "Logistic Regression",
+            "best_params": {
+                "classifier__class_weight": "balanced",
+                "classifier__C": 0.1
+            },
+            "accuracy": 0.7502680058817874,
+            "accuracy_std": 0.013994670155917224,
+            "precision": 0.5192514885007049,
+            "precision_std": 0.01749512677460425,
+            "recall": 0.797324414715719,
+            "recall_std": 0.03394937134568435,
+            "f1": 0.6287682721581708,
+            "f1_std": 0.021289480421653184,
+            "roc_auc": 0.8455218303867282,
+            "roc_auc_std": 0.01190957459659343,
+            "average_precision": 0.6593606840419077,
+            "average_precision_std": 0.01916467540574098,
+            "fit_time": 0.10711140632629394
+        }
+    ]
+}

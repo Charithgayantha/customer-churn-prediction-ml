@@ -1,0 +1,58 @@
+{
+    "project": "ChurnSense AI",
+    "selected_model": "LightGBM",
+    "selection_metric": "cross_validation_f1",
+    "cv_folds": 5,
+    "random_state": 42,
+    "test_set_evaluated": false,
+    "results": [
+        {
+            "model": "LightGBM",
+            "accuracy": 0.7696154931197902,
+            "accuracy_std": 0.008570497506985884,
+            "precision": 0.5478857963390518,
+            "precision_std": 0.012124719511664828,
+            "recall": 0.7545150501672241,
+            "recall_std": 0.02995879020275412,
+            "f1": 0.6346104709190892,
+            "f1_std": 0.016034970896556484,
+            "roc_auc": 0.8416065915606469,
+            "roc_auc_std": 0.008511211193423884,
+            "average_precision": 0.6556839833164599,
+            "average_precision_std": 0.020701647798663913,
+            "fit_time": 0.5254669189453125
+        },
+        {
+            "model": "Random Forest",
+            "accuracy": 0.7634030521622504,
+            "accuracy_std": 0.011016285740643625,
+            "precision": 0.5383206940687095,
+            "precision_std": 0.015245624165137195,
+            "recall": 0.765886287625418,
+            "recall_std": 0.024576820161704153,
+            "f1": 0.6320677205271296,
+            "f1_std": 0.015691609777523315,
+            "roc_auc": 0.8450829488641816,
+            "roc_auc_std": 0.00815464165629935,
+            "average_precision": 0.6565694998630012,
+            "average_precision_std": 0.019934383351403677,
+            "fit_time": 0.9368732452392579
+        },
+        {
+            "model": "XGBoost",
+            "accuracy": 0.8040488509868385,
+            "accuracy_std": 0.012384899446009963,
+            "precision": 0.6658115027006145,
+            "precision_std": 0.032121168508303724,
+            "recall": 0.5264214046822742,
+            "recall_std": 0.03055033377035245,
+            "f1": 0.5875633236697583,
+            "f1_std": 0.027360858851178296,
+            "roc_auc": 0.8465386694097866,
+            "roc_auc_std": 0.009866841564016012,
+            "average_precision": 0.666629410004572,
+            "average_precision_std": 0.021435206768490627,
+            "fit_time": 0.7731449604034424
+        }
+    ]
+}
